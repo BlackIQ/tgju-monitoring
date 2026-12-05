@@ -15,17 +15,17 @@ scrape_configs:
   #   static_configs:
   #     - targets: ["cadvisor:8080"]
 
-  - job_name: redis
-    static_configs:
-      - targets: ["redis-exporter:9121"]
+  # - job_name: redis
+  #   static_configs:
+  #     - targets: ["redis-exporter:9121"]
 
-  - job_name: postgres
-    static_configs:
-      - targets: ["postgres-exporter:9187"]
+  # - job_name: postgres
+  #   static_configs:
+  #     - targets: ["postgres-exporter:9187"]
 
-  - job_name: rabbitmq
-    static_configs:
-      - targets: ["tgju-rabbitmq:15699"]
+  # - job_name: rabbitmq
+  #   static_configs:
+  #     - targets: ["tgju-rabbitmq:15699"]
 
   - job_name: blackbox-http
     metrics_path: /probe

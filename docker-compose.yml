@@ -98,20 +98,20 @@ services:
   #     - /sys:/sys:ro
   #     - /var/lib/docker/:/var/lib/docker:ro
 
-  redis-exporter:
-    image: oliver006/redis_exporter:latest
-    container_name: tgju-redis-exporter
-    restart: unless-stopped
-    environment:
-      REDIS_ADDR: redis://tgju-redis:6379
-      REDIS_PASSWORD: ${REDIS_PASSWORD}
+  # redis-exporter:
+  #   image: oliver006/redis_exporter:latest
+  #   container_name: tgju-redis-exporter
+  #   restart: unless-stopped
+  #   environment:
+  #     REDIS_ADDR: redis://tgju-redis:6379
+  #     REDIS_PASSWORD: ${REDIS_PASSWORD}
 
-  postgres-exporter:
-    image: prometheuscommunity/postgres_exporter:latest
-    container_name: tgju-postgres-exporter
-    restart: unless-stopped
-    environment:
-      DATA_SOURCE_NAME: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}?sslmode=disable
+  # postgres-exporter:
+  #   image: prometheuscommunity/postgres_exporter:latest
+  #   container_name: tgju-postgres-exporter
+  #   restart: unless-stopped
+  #   environment:
+  #     DATA_SOURCE_NAME: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}?sslmode=disable
 
 networks:
   default:
