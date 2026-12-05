@@ -64,7 +64,54 @@ services:
     command: -config.file=/etc/promtail/promtail-config.yml
     volumes:
       - ./promtail-config.yml:/etc/promtail/promtail-config.yml:ro
-      - /var/run/docker.sock:/var/run/docker.sock:ro # reads container logs
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:latest
+    container_name: tgju-blackbox
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/blackbox/blackbox.yml
+    volumes:
+      - ./blackbox.yml:/etc/blackbox/blackbox.yml:ro
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: tgju-node-exporter
+    restart: unless-stopped
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --path.rootfs=/rootfs
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: tgju-cadvisor
+    restart: unless-stopped
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+
+  redis-exporter:
+    image: oliver006/redis_exporter:latest
+    container_name: tgju-redis-exporter
+    restart: unless-stopped
+    environment:
+      REDIS_ADDR: redis://tgju-redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres_exporter:latest
+    container_name: tgju-postgres-exporter
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_NAME: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@tgju-postgres:5432/${POSTGRES_DB}?sslmode=disable
 
 networks:
   default:
