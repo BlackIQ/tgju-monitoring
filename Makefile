@@ -1,4 +1,4 @@
-COMPOSE_MONITORING = docker compose -p tgju-monitoring -f cdocker-compose.yml
+COMPOSE_MONITORING = docker compose -p tgju-monitoring -f docker-compose.yml
 
 .PHONY: pull up down restart logs ps network pull-images
 
