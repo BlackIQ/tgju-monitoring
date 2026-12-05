@@ -29,7 +29,7 @@ services:
       - ./.data/grafana:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
     ports:
-      - "127.0.0.1:3000:3000"
+      - "3000:3000"
     healthcheck:
       test:
         ["CMD", "wget", "-q", "--spider", "http://localhost:3000/api/health"]
